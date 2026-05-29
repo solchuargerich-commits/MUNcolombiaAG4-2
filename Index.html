@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delegación Colombia | AG4 | Cuestión Malvinas | MUN UdeSA 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8B6914;
+    --navy: #0A1628;
+    --navy-mid: #122040;
+    --navy-light: #1E3560;
+    --cream: #F5F0E8;
+    --cream-dark: #EDE5D4;
+    --text: #1A1208;
+    --text-muted: #4A3F2A;
+    --red: #8B1A1A;
+    --green: #1A4A2E;
+    --border: rgba(201,168,76,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAVIGATION */
+  #nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--navy);
+    z-index: 1000;
+    border-bottom: 2px solid var(--gold);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #nav::-webkit-scrollbar { display: none; }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    padding-right: 2rem;
+    border-right: 1px solid rgba(201,168,76,0.3);
+    margin-right: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .nav-link {
+    color: rgba(245,240,232,0.7);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .nav-link:hover { color: var(--gold); background: rgba(201,168,76,0.1); }
+
+  /* HERO */
+  #hero {
+    margin-top: 52px;
+    background: var(--navy);
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--gold);
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(30,53,96,0.5) 0%, transparent 50%);
+  }
+  #hero::after {
+    content: 'MALVINAS';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.04);
+    letter-spacing: 0.3em;
+    white-space: nowrap;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.3rem 1rem;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    color: rgba(245,240,232,0.65);
+    font-size: 1rem;
+    max-width: 650px;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .meta-value {
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+
+  /* SECTIONS */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    background: var(--navy);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-top: 0.4rem;
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.5rem;
+    flex: 1;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--navy-light);
+    margin: 2rem 0 1rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold);
+  }
+  h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 1.5rem 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  p { margin-bottom: 1rem; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    padding: 1.25rem 1.5rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+    border-left: 4px solid;
+  }
+  .callout-strategy {
+    background: rgba(10,22,40,0.05);
+    border-color: var(--navy);
+  }
+  .callout-legal {
+    background: rgba(139,26,26,0.05);
+    border-color: var(--red);
+  }
+  .callout-colombia {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+  .callout-important {
+    background: rgba(26,74,46,0.07);
+    border-color: var(--green);
+  }
+  .callout-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+  .callout-strategy .callout-title { color: var(--navy); }
+  .callout-legal .callout-title { color: var(--red); }
+  .callout-colombia .callout-title { color: var(--gold-dark); }
+  .callout-important .callout-title { color: var(--green); }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+  thead {
+    background: var(--navy);
+    color: var(--cream);
+  }
+  th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--cream-dark);
+    border-right: 1px solid var(--cream-dark);
+    vertical-align: top;
+  }
+  tr:hover td { background: rgba(201,168,76,0.04); }
+  td:first-child { font-weight: 600; color: var(--navy); }
+
+  /* RESOLUTION BOX */
+  .resolution-box {
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .resolution-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .resolution-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .resolution-body { font-size: 0.9rem; color: rgba(245,240,232,0.85); }
+  .resolution-body ul { padding-left: 1.5rem; }
+  .resolution-body li { margin-bottom: 0.4rem; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+  .tl-title { font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+
+  /* BULLET LISTS */
+  ul.styled { list-style: none; padding: 0; }
+  ul.styled li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    font-size: 0.95rem;
+  }
+  ul.styled li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  ul.styled li:last-child { border-bottom: none; }
+
+  /* Q&A */
+  .qa-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .qa-question {
+    background: var(--navy-light);
+    color: var(--cream);
+    padding: 0.8rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .qa-answer {
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    border-left: 3px solid var(--gold);
+  }
+
+  /* MINI RESOLUTION */
+  .doc-resolution {
+    background: white;
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  .doc-resolution h5 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--navy);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .doc-resolution .doc-sub {
+    text-align: center;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .preambular {
+    font-style: italic;
+    margin-bottom: 0.6rem;
+    padding-left: 2rem;
+    text-indent: -2rem;
+  }
+  .preambular strong { font-style: normal; }
+  .operative {
+    margin-bottom: 0.6rem;
+    padding-left: 2rem;
+    text-indent: -2rem;
+  }
+  .operative strong { font-style: normal; }
+
+  /* ALLIES TABLE - colored */
+  .ally { background: rgba(26,74,46,0.08); }
+  .neutral { background: rgba(201,168,76,0.08); }
+  .opponent { background: rgba(139,26,26,0.08); }
+
+  /* TOC */
+  #toc {
+    background: var(--navy);
+    padding: 3rem 0;
+    border-bottom: 3px solid var(--gold);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.7rem;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .toc-item:hover { background: rgba(201,168,76,0.1); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    min-width: 2.5rem;
+  }
+  .toc-text {
+    color: rgba(245,240,232,0.75);
+    font-size: 0.85rem;
+  }
+  .toc-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 0 2rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* BIBLIOGRAPHY */
+  .bib-item {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .bib-item strong { color: var(--navy); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(245,240,232,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    border-top: 2px solid var(--gold);
+  }
+
+  @media (max-width: 600px) {
+    .section-header { flex-direction: column; gap: 0.5rem; }
+    .hero-meta { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">🇨🇴 COL | AG4 | MUN UdeSA</div>
+  <a class="nav-link" href="#s1">AG4</a>
+  <a class="nav-link" href="#s2">Historia</a>
+  <a class="nav-link" href="#s3">Marco Jurídico</a>
+  <a class="nav-link" href="#s4">ONU</a>
+  <a class="nav-link" href="#s5">Colombia</a>
+  <a class="nav-link" href="#s6">Geopolítica</a>
+  <a class="nav-link" href="#s7">Bilaterales</a>
+  <a class="nav-link" href="#s8">Comparados</a>
+  <a class="nav-link" href="#s9">Actualidad</a>
+  <a class="nav-link" href="#s10">Soluciones</a>
+  <a class="nav-link" href="#s11">Debate MUN</a>
+  <a class="nav-link" href="#s12">Q&A</a>
+  <a class="nav-link" href="#s13">Aliados</a>
+  <a class="nav-link" href="#s14">Resolución</a>
+  <a class="nav-link" href="#s15">Conclusión</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">▸ DOCUMENTO OFICIAL DE DELEGACIÓN</div>
+    <h1 class="hero-title">La Cuestión de las<br><span>Islas Malvinas</span></h1>
+    <p class="hero-subtitle">Soberanía, autodeterminación e integridad territorial — Investigación completa para delegación colombiana en la Cuarta Comisión de la Asamblea General, Modelo de Naciones Unidas Universidad de San Andrés, Buenos Aires 2025.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Delegación</span>
+        <span class="meta-value">🇨🇴 República de Colombia</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Comisión</span>
+        <span class="meta-value">AG4 — Política Especial y Descolonización</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Foro</span>
+        <span class="meta-value">MUN Universidad de San Andrés, Buenos Aires</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Nivel Académico</span>
+        <span class="meta-value">Universitario Avanzado</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div id="toc">
+  <p class="toc-title">Índice General</p>
+  <div class="toc-grid">
+    <a class="toc-item" href="#s1"><span class="toc-num">§ 01</span><span class="toc-text">Introducción General a la AG4</span></a>
+    <a class="toc-item" href="#s2"><span class="toc-num">§ 02</span><span class="toc-text">Contexto Histórico del Conflicto</span></a>
+    <a class="toc-item" href="#s3"><span class="toc-num">§ 03</span><span class="toc-text">Marco Jurídico Internacional</span></a>
+    <a class="toc-item" href="#s4"><span class="toc-num">§ 04</span><span class="toc-text">Rol de Naciones Unidas</span></a>
+    <a class="toc-item" href="#s5"><span class="toc-num">§ 05</span><span class="toc-text">Posición de Colombia ★</span></a>
+    <a class="toc-item" href="#s6"><span class="toc-num">§ 06</span><span class="toc-text">Recursos Naturales y Geopolítica</span></a>
+    <a class="toc-item" href="#s7"><span class="toc-num">§ 07</span><span class="toc-text">Relaciones Bilaterales</span></a>
+    <a class="toc-item" href="#s8"><span class="toc-num">§ 08</span><span class="toc-text">Comparaciones Internacionales</span></a>
+    <a class="toc-item" href="#s9"><span class="toc-num">§ 09</span><span class="toc-text">Contexto Contemporáneo 2024–2026</span></a>
+    <a class="toc-item" href="#s10"><span class="toc-num">§ 10</span><span class="toc-text">Posibles Soluciones Diplomáticas</span></a>
+    <a class="toc-item" href="#s11"><span class="toc-num">§ 11</span><span class="toc-text">Estrategia de Debate MUN</span></a>
+    <a class="toc-item" href="#s12"><span class="toc-num">§ 12</span><span class="toc-text">Preguntas Difíciles y Respuestas</span></a>
+    <a class="toc-item" href="#s13"><span class="toc-num">§ 13</span><span class="toc-text">Aliados y Opositores en AG4</span></a>
+    <a class="toc-item" href="#s14"><span class="toc-num">§ 14</span><span class="toc-text">Cómo Redactar una Resolución</span></a>
+    <a class="toc-item" href="#s15"><span class="toc-num">§ 15</span><span class="toc-text">Conclusión Estratégica Final</span></a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============================== SECCIÓN 1 ============================== -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <span class="section-number">§ 01</span>
+    <h2 class="section-title">Introducción General al Tópico y a la AG4</h2>
+  </div>
+
+  <h3>1.1 ¿Qué es la Cuarta Comisión (AG4)?</h3>
+  <p>La <strong>Cuarta Comisión de la Asamblea General de las Naciones Unidas</strong>, denominada oficialmente "Comisión de Política Especial y Descolonización", es uno de los seis comités principales de la Asamblea General. Fue creada en 1993 mediante la fusión de la anterior Cuarta Comisión (dedicada a colonialismo) y la Comisión Política Especial. Su mandato abarca dos grandes áreas temáticas: (1) asuntos de descolonización y territorios no autónomos, y (2) cuestiones políticas especiales como operaciones de paz, efectos de la radiación atómica, información de las Naciones Unidas, prácticas israelíes en los territorios ocupados y otras materias que le sean remitidas.</p>
+  <p>Dentro del sistema de comités de la AG, la Cuarta Comisión opera bajo el principio de <em>un Estado, un voto</em>, lo que la convierte en un foro donde los países en desarrollo y del Sur Global tienen un peso proporcional considerablemente mayor que en otros órganos del sistema internacional. Esto es estratégicamente relevante para la cuestión Malvinas, dado que el apoyo latinoamericano y africano es mayoritario.</p>
+
+  <h3>1.2 Funciones y Competencias</h3>
+  <ul class="styled">
+    <li>Examinar y debatir la situación de los 17 territorios no autónomos que figuran en la lista de la ONU</li>
+    <li>Revisar informes del Comité Especial de Descolonización (C-24) y decidir sobre sus recomendaciones</li>
+    <li>Aprobar resoluciones que expresan la posición de la Asamblea General sobre cuestiones coloniales</li>
+    <li>Estudiar el cumplimiento por parte de las potencias administradoras de sus obligaciones bajo la Carta de la ONU</li>
+    <li>Debatir operaciones de paz en curso y misiones de observación</li>
+    <li>Tratar materias de información pública, desminado humanitario y otros asuntos especiales</li>
+  </ul>
+
+  <div class="callout callout-legal">
+    <div class="callout-title">⚖ Límite Jurídico Clave</div>
+    <p>Las resoluciones de la AG son declarativas y no vinculantes en derecho internacional, a diferencia de las resoluciones del Consejo de Seguridad bajo el Capítulo VII. Sin embargo, las resoluciones reiteradas constituyen práctica estatal y pueden contribuir a la formación de <em>opinio juris</em> y derecho consuetudinario internacional. Además, tienen enorme peso político y de legitimidad diplomática.</p>
+  </div>
+
+  <h3>1.3 Territorios No Autónomos y el Sistema ONU de Descolonización</h3>
+  <p>La Carta de la ONU, en su Capítulo XI, establece la "Declaración relativa a los territorios no autónomos", por la que los miembros que administren territorios reconocen el principio de que los intereses de los habitantes de esos territorios son primordiales. La Resolución 1514 (XV) de 1960 ("Declaración sobre la concesión de la independencia a los países y pueblos coloniales") sentó las bases del proceso descolonizador formal. La Resolución 1541 (XV) estableció los criterios para determinar si un territorio ha alcanzado la libre determinación.</p>
+  <p>Actualmente, <strong>17 territorios no autónomos</strong> figuran en la lista de la ONU, incluyendo las Islas Malvinas (Falkland Islands), Gibraltar, Sahara Occidental, Nueva Caledonia, Puerto Rico, Islas Vírgenes estadounidenses, entre otros. Las Islas Malvinas han permanecido en esa lista desde 1964, año en que el C-24 comenzó a examinar la cuestión.</p>
+
+  <h3>1.4 Por qué Malvinas sigue en la Agenda de la ONU</h3>
+  <p>La cuestión de las Islas Malvinas permanece en la agenda onusiana por varias razones concurrentes: (1) el territorio figura en la lista oficial de territorios no autónomos, lo que obliga al C-24 a revisarlo anualmente; (2) la Argentina ha mantenido ininterrumpidamente su reclamo diplomático desde 1833 y recurre sistemáticamente a todos los foros multilaterales disponibles; (3) el Reino Unido se niega a reanudar negociaciones bilaterales sobre soberanía, lo que convierte a la ONU en el único espacio donde el conflicto se ventila internacionalmente; y (4) múltiples resoluciones de la AG ya solicitaron explícitamente la negociación bilateral, generando una obligación moral y política que no puede ignorarse.</p>
+
+  <div class="callout callout-colombia">
+    <div class="callout-title">🇨🇴 Relevancia para Colombia</div>
+    <p>Colombia, como Estado miembro de la ONU con tradición de respeto al derecho internacional, participación activa en el sistema multilateral y experiencia propia en disputas territoriales (Caso Nicaragua-Colombia en CIJ), tiene un posicionamiento estratégicamente relevante en AG4. Su voz es escuchada con autoridad tanto por los países latinoamericanos como por la comunidad internacional más amplia.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 2 ============================== -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <span class="section-number">§ 02</span>
+    <h2 class="section-title">Contexto Histórico del Conflicto</h2>
+  </div>
+
+  <h3>2.1 Antecedentes Coloniales (siglos XVI–XIX)</h3>
+
+  <h4>Descubrimiento y presencia europea temprana</h4>
+  <p>Las Islas Malvinas —llamadas Falkland Islands por los británicos— fueron avistadas por primera vez por navegantes europeos en el siglo XVI. España y Gran Bretaña disputan la prioridad del descubrimiento: los españoles señalan los viajes de Esteban Gómez (1520) y Alonso de Camargo (1540), mientras que los británicos invocan el viaje de John Strong (1690), quien fue el primero en registrar haber desembarcado en las islas. Francia estableció el primer asentamiento permanente en Port Louis (Isla Soledad) en 1764, bajo la dirección de Louis Antoine de Bougainville, en nombre de la Corona francesa.</p>
+
+  <h4>Presencia española y el Tratado de Tordesillas</h4>
+  <p>España adquirió los derechos sobre el establecimiento francés mediante compra en 1767, y por medio del Tratado de Utrecht (1713) y el sistema de Capitulaciones, reclamó soberanía sobre toda la región austral conforme al Tratado de Tordesillas (1494). La Corona española administró las islas desde Buenos Aires a través de gobernadores sucesivos, con 27 gobernadores designados entre 1767 y 1811. En 1770, Gran Bretaña había establecido también un asentamiento en Puerto Egmont (isla Gran Malvina/West Falkland), lo que generó un conflicto diplomático resuelto temporalmente por la Declaración de 1771, tras el cual los británicos evacuaron las islas en 1774 sin renunciar explícitamente a sus pretensiones.</p>
+
+  <h4>Virreinato del Río de la Plata y sucesión argentina</h4>
+  <p>Las Islas Malvinas formaron parte del Virreinato del Río de la Plata desde su creación en 1776, siendo administradas desde Buenos Aires. Tras la Revolución de Mayo de 1810 y la declaración de independencia de 1816, las Provincias Unidas del Río de la Plata —y posteriormente la República Argentina— invocaron el principio de <em>uti possidetis juris</em> para reclamar soberanía sobre todos los territorios que formaban parte del Virreinato al momento de la independencia. En 1820, la fragata <em>Heroína</em> comandada por el coronel David Jewett tomó posesión formal de las islas en nombre de las Provincias Unidas. En 1823 y 1828, el gobierno de Buenos Aires concedió licencias de pesca y caza a empresarios en las islas, y en 1829 designó a Luis Vernet como primer Comandante Político y Militar, quien ejerció jurisdicción efectiva.</p>
+
+  <h4>La ocupación británica de 1833</h4>
+  <p>El 3 de enero de 1833, la corbeta HMS Clio, comandada por el capitán John Onslow, llegó a Puerto Luis y exigió el abandono de las islas a las autoridades argentinas. El Comandante José María Pinedo, ante la superioridad naval británica, se vio forzado a retirarse. Gran Bretaña expulsó la guarnición argentina, reemplazó gradualmente a la población con colonos de origen anglosajón y estableció una administración colonial que perdura hasta hoy. La Argentina protestó formalmente ante la Corona británica ese mismo año y ha mantenido ininterrumpidamente ese reclamo.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Argumento</th>
+          <th>Posición Argentina</th>
+          <th>Posición Británica</th>
+          <th>Evaluación Jurídica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Descubrimiento</td>
+          <td>Avistamientos españoles s. XVI</td>
+          <td>John Strong, 1690</td>
+          <td>El descubrimiento sin ocupación efectiva no confiere título soberano en DI clásico</td>
+        </tr>
+        <tr>
+          <td>Ocupación efectiva</td>
+          <td>Administración española 1767–1811; argentina 1820–1833</td>
+          <td>Puerto Egmont 1765–1774; retorno 1833</td>
+          <td>La ocupación española/argentina fue más prolongada y continuada</td>
+        </tr>
+        <tr>
+          <td>Sucesión de Estados</td>
+          <td>Uti possidetis juris: heredó soberanía española</td>
+          <td>La Argentina no heredó derechos porque España nunca fue soberana exclusiva</td>
+          <td>El uti possidetis fue reconocido por la práctica internacional latinoamericana</td>
+        </tr>
+        <tr>
+          <td>Prescripción adquisitiva</td>
+          <td>No puede invocarse: Argentina protestó constantemente</td>
+          <td>190 años de administración efectiva</td>
+          <td>La protesta ininterrumpida argentina impide la prescripción según DI</td>
+        </tr>
+        <tr>
+          <td>Autodeterminación</td>
+          <td>No aplica: población implantada por potencia colonial</td>
+          <td>Los isleños tienen derecho a decidir su futuro</td>
+          <td>ONU no ha reconocido a los isleños como "pueblo" a efectos de autodeterminación</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.2 Evolución en el Siglo XX</h3>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">1908 / 1955</div>
+      <div class="tl-title">Extensión de las reclamaciones británicas</div>
+      <p>El Reino Unido amplió sus reclamaciones a las Islas Georgias del Sur, Sandwich del Sur y el Territorio Antártico. Argentina cuestionó estas extensiones en múltiples instancias.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">1945</div>
+      <div class="tl-title">Creación de la ONU y nuevo marco jurídico</div>
+      <p>La Carta de las Naciones Unidas incorporó el principio de libre determinación de los pueblos (Art. 1.2 y 55) y el régimen de administración fiduciaria y territorios no autónomos (Cap. XI–XIII). Gran Bretaña incluyó las Malvinas en su lista de territorios dependientes declarados al Secretario General.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">1960</div>
+      <div class="tl-title">Resolución 1514 (XV) — Declaración sobre descolonización</div>
+      <p>La histórica "Declaración sobre la concesión de la independencia a los países y pueblos coloniales" reconoció el derecho de todos los pueblos a la libre determinación, pero también subrayó que "todo intento encaminado a quebrantar total o parcialmente la unidad nacional y la integridad territorial de un país es incompatible con los propósitos y principios de la Carta de la ONU."</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">1964</div>
+      <div class="tl-title">Primera revisión del C-24 sobre Malvinas</div>
+      <p>El Comité de los 24 incluyó por primera vez las Islas Malvinas en su examen, recomendando que Argentina y Reino Unido negocien la cuestión de soberanía.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">16 Dic 1965</div>
+      <div class="tl-title">Resolución 2065 (XX) — Primera resolución específica sobre Malvinas</div>
+      <p>La AG aprobó por 94 votos a favor, 14 abstenciones y 0 en contra la primera resolución específica sobre la cuestión, reconociendo la existencia de la disputa e invitando a ambos gobiernos a negociar.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">1966–1980</div>
+      <div class="tl-title">Negociaciones bilaterales y proyectos fallidos</div>
+      <p>Se desarrollaron negociaciones secretas entre Argentina y el Reino Unido sobre posibles fórmulas de soberanía compartida (Acuerdo de Comunicaciones de 1971, conversaciones Shackleton 1976). Los isleños y el lobby parlamentario británico bloquearon sistemáticamente cualquier concesión sobre soberanía.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">1982</div>
+      <div class="tl-title">Guerra de las Malvinas — punto de inflexión</div>
+      <p>Conflicto armado que reconfiguró el escenario político y diplomático de forma permanente.</p>
+    </div>
+  </div>
+
+  <h3>2.3 La Guerra de 1982</h3>
+  <p>El <strong>2 de abril de 1982</strong>, la dictadura militar argentina del general Leopoldo Galtieri ordenó la recuperación militar de las islas. Tropas argentinas tomaron el control de Puerto Argentino/Stanley. El conflicto duró 74 días: el 14 de junio de 1982 Argentina se rindió ante las fuerzas británicas, resultando en la muerte de 649 militares argentinos, 255 británicos y 3 civiles isleños.</p>
+
+  <div class="callout callout-legal">
+    <div class="callout-title">⚖ Resolución 502 del Consejo de Seguridad (3 abril 1982)</div>
+    <p>Aprobada por 10 votos a favor, 1 en contra (Panamá) y 4 abstenciones (China, la URSS, Polonia y España), la Res. 502 exigió el "cese inmediato de las hostilidades" y la "retirada inmediata de todas las fuerzas argentinas de las islas Malvinas (Falkland Islands)", reafirmando al mismo tiempo la necesidad de buscar una solución diplomática. Esta resolución fue interpretada por el Reino Unido como legitimación de su respuesta militar. Sin embargo, la Res. 505 (26 mayo 1982) complementó el llamado al cese del fuego y la búsqueda de una solución negociada.</p>
+  </div>
+
+  <h4>Consecuencias políticas y diplomáticas de la guerra</h4>
+  <ul class="styled">
+    <li>Derrumbe de la dictadura militar argentina y aceleración del retorno a la democracia (1983)</li>
+    <li>Fortalecimiento de la posición isleña: referéndum de 2013 con 99.8% a favor del statu quo</li>
+    <li>Militarización permanente de las islas por parte del Reino Unido (Base Aérea Mount Pleasant)</li>
+    <li>Reafirmación de la causa Malvinas en la nueva Constitución argentina de 1994 (Disposición Transitoria Primera)</li>
+    <li>Ruptura de relaciones diplomáticas plenas entre Argentina y el Reino Unido hasta 1989</li>
+    <li>Complejización del debate sobre autodeterminación: los isleños ahora invocan este principio con mayor fuerza</li>
+  </ul>
+</div>
+
+<!-- ============================== SECCIÓN 3 ============================== -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <span class="section-number">§ 03</span>
+    <h2 class="section-title">Marco Jurídico Internacional</h2>
+  </div>
+
+  <h3>3.1 Soberanía Territorial</h3>
+  <p>La soberanía territorial es, en derecho internacional, el título de un Estado sobre un determinado espacio terrestre, que le confiere la potestad exclusiva de ejercer su jurisdicción. Los modos de adquisición reconocidos por el derecho internacional clásico son: ocupación de terra nullius, cesión, prescripción adquisitiva, conquista (hoy prohibida por la Carta de la ONU) y adjudicación por tratado o laudo arbitral.</p>
+
+  <h4>El título argentino</h4>
+  <p>Argentina funda su título sobre tres bases: (1) la <em>sucesión del título español</em>, en virtud del principio de <em>uti possidetis juris</em>, que es el título original más sólido; (2) la <em>ocupación efectiva</em> ejercida entre 1820 y 1833; y (3) la <em>continuidad del reclamo</em>, que impide la prescripción adquisitiva del título británico. La CIJ ha reconocido en múltiples fallos (Caso del Templo de Preah Vihear, 1962; Caso Burkina Faso/República de Mali, 1986) que el uti possidetis juris confiere título firme a los sucesores de potencias coloniales.</p>
+
+  <h4>El título británico</h4>
+  <p>El Reino Unido invoca: (1) el descubrimiento original; (2) la Declaración de 1771 que, según Londres, restituyó el título británico; (3) la administración efectiva ininterrumpida desde 1833 (prescripción adquisitiva); y (4) el principio de autodeterminación de los pobladores actuales. El argumento de prescripción se debilita ante la protesta argentina ininterrumpida, que es un requisito para impedir la consolidación del título por esta vía.</p>
+
+  <h3>3.2 Autodeterminación de los Pueblos</h3>
+  <p>El principio de autodeterminación está consagrado en los Arts. 1.2 y 55 de la Carta de la ONU, en la Resolución 1514 (XV) de 1960, en los dos Pactos Internacionales de Derechos Humanos de 1966 (Art. 1 de cada uno), y en la Resolución 2625 (XXV) de 1970 (Declaración sobre los principios de derecho internacional referentes a las relaciones de amistad).</p>
+
+  <div class="callout callout-legal">
+    <div class="callout-title">⚖ El Concepto Jurídico de "Pueblo"</div>
+    <p>Para que el principio de autodeterminación sea aplicable, debe existir un "pueblo" en el sentido jurídico internacional. La doctrina y la jurisprudencia han identificado los siguientes criterios: identidad étnica, cultural e histórica propia; voluntad de constituirse como unidad; vinculación histórica con el territorio. El punto controvertido en el caso Malvinas es si los isleños actuales, cuya presencia deriva de la colonización británica posterior a 1833, constituyen un "pueblo" con derecho a autodeterminación, o si se trata de una <strong>población implantada por la potencia colonial</strong>, en cuyo caso la Res. 2065 (XX) y la doctrina del C-24 señalan que la autodeterminación no es el camino de solución aplicable.</p>
+  </div>
+
+  <h4>La posición argentina vs. la posición británica</h4>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Aspecto</th><th>Argentina</th><th>Reino Unido</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>¿Son los isleños un "pueblo"?</td>
+          <td>No. Son población implantada por la potencia colonial tras expulsar a los argentinos en 1833.</td>
+          <td>Sí. Han desarrollado identidad propia y están vinculados al territorio.</td>
+        </tr>
+        <tr>
+          <td>¿Aplica autodeterminación?</td>
+          <td>No. La Res. 2065 (XX) privilegia la negociación de soberanía sobre autodeterminación.</td>
+          <td>Sí. El referéndum de 2013 es expresión válida de la voluntad del pueblo.</td>
+        </tr>
+        <tr>
+          <td>Resoluciones ONU</td>
+          <td>Res. 2065 invita a negociar "teniendo en cuenta los intereses de la población" (no "deseos").</td>
+          <td>Distinción entre "intereses" y "deseos" es irrelevante en el contexto moderno.</td>
+        </tr>
+        <tr>
+          <td>Base jurídica</td>
+          <td>Uti possidetis juris + sucesión de Estados + protesta ininterrumpida</td>
+          <td>Administración efectiva + autodeterminación + statu quo aceptable</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.3 Integridad Territorial vs. Autodeterminación</h3>
+  <p>La tensión entre integridad territorial y autodeterminación es una de las más complejas del derecho internacional contemporáneo. La Resolución 2625 (XXV) de 1970 establece que la autodeterminación no podrá interpretarse de modo que autoriza o fomenta acción alguna que "quebrante o menoscabe, total o parcialmente, la integridad territorial de los Estados soberanos e independientes." Sin embargo, esta salvaguardia opera a favor de los Estados cuando se trata de movimientos secesionistas internos, no cuando una potencia colonial ocupa territorio de otro Estado.</p>
+  <p>La doctrina de la <em>integridad territorial como límite a la autodeterminación</em> cobra especial relevancia en el caso Malvinas: Argentina argumenta que su integridad territorial fue violada en 1833 por un acto de fuerza colonial, y que la solución del conflicto pasa por restituir esa integridad, no por aplicar autodeterminación a colonos implantados.</p>
+
+  <h3>3.4 Derecho de Descolonización</h3>
+  <p>El régimen de descolonización ONU clasifica las Malvinas como un caso de "particular situación colonial", en el que la vía de solución no es la independencia sino la negociación bilateral entre las dos partes en disputa. Esta clasificación especial difiere de la mayoría de los casos coloniales, donde la potencia administradora debe conceder independencia. En el caso Malvinas, la resolución del problema colonial pasa por la resolución de la disputa de soberanía entre Argentina y el Reino Unido, tomando en cuenta los intereses (no los deseos) de la población isleña.</p>
+
+  <div class="callout callout-strategy">
+    <div class="callout-title">▶ Análisis Estratégico — AG4</div>
+    <p>Colombia debe comprender la distinción crucial entre <em>deseos</em> e <em>intereses</em> de la población isleña, incorporada deliberadamente en la Res. 2065 (XX). Esta diferencia de terminología tiene consecuencias jurídicas: los "intereses" deben ser considerados en la negociación, pero no confieren derecho de veto a la población sobre el resultado soberano. Este argumento lingüístico-jurídico es poderoso en el debate de AG4.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 4 ============================== -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <span class="section-number">§ 04</span>
+    <h2 class="section-title">Rol de Naciones Unidas</h2>
+  </div>
+
+  <h3>4.1 Resoluciones Fundamentales</h3>
+
+  <div class="resolution-box">
+    <div class="resolution-number">RESOLUCIÓN 1514 (XV) — 14 de diciembre de 1960</div>
+    <div class="resolution-title">Declaración sobre la concesión de la independencia a los países y pueblos coloniales</div>
+    <div class="resolution-body">
+      <p><strong>>Contexto:</strong><li> Aprobada con 89 votos a favor, 0 en contra y 9 abstenciones (entre ellas EE.UU., Reino Unido, Francia, Bélgica, Portugal, España, Australia, República Dominicana y la Unión Sudafricana).</li></p>
+      <p><strong>Disposiciones clave:</strong></p>
+      <ul>
+        <li>Proclama que "todos los pueblos tienen el derecho de libre determinación"</li>
+        <li>Declara que "la sujeción de pueblos a una subyugación, dominación y explotación extranjeras constituye una denegación de los derechos humanos fundamentales"</li>
+        <li>Establece que "todo intento encaminado a quebrantar total o parcialmente la unidad nacional y la integridad territorial de un país es incompatible con los propósitos y principios de la Carta de la ONU"</li>
+        <li>Exige el traspaso de poderes a los pueblos de los territorios no autónomos "sin condiciones ni reservas"</li>
+      </ul>
+      <p><strong>Impacto para Malvinas:</strong> <li>Encuadra el conflicto como una cuestión colonial; provee la base para la actuación del C-24; establece la tensión descolonización/integridad territorial que domina el debate.</li></p>
+      <p><strong>Uso estratégico para Colombia:</strong> <li>Invocar el preámbulo sobre integridad territorial para equilibrar el argumento de autodeterminación isleña.</li></p>
+    </div>
+  </div>
+
+  <div class="resolution-box">
+    <div class="resolution-number">RESOLUCIÓN 2065 (XX) — 16 de diciembre de 1965</div>
+    <div class="resolution-title">Cuestión de las Islas Malvinas (Falkland Islands)</div>
+    <div class="resolution-body">
+      <p><strong>Contexto:</strong> <li>Primera resolución de la AG dedicada exclusivamente a Malvinas. Aprobada por 94–0–14. Propuesta por un grupo de países latinoamericanos y africanos.</li></p>
+      <p><strong>Disposiciones clave:</strong></p>
+      <ul>
+        <li>"Tomando nota de la existencia de una disputa entre los Gobiernos de la Argentina y del Reino Unido de Gran Bretaña e Irlanda del Norte acerca de la soberanía de dichas islas"</li>
+        <li>"Invita a los Gobiernos de la Argentina y del Reino Unido de Gran Bretaña e Irlanda del Norte a proseguir sin demora las negociaciones recomendadas por el Comité Especial […] a fin de encontrar una solución pacífica al problema, teniendo debidamente en cuenta las disposiciones y objetivos de la Carta de las Naciones Unidas y de la resolución 1514 (XV) de la Asamblea General, así como los intereses de la población de las Islas Malvinas (Falkland Islands)"</li>
+      </ul>
+      <p><strong>Distinción lingüística crítica:</strong> <li>La resolución dice "intereses" (interests), NO "deseos" (wishes) de la población. Argentina interpreta esto como evidencia de que los isleños no tienen derecho de veto sobre el resultado soberano. El Reino Unido contesta que la distinción no es material en el derecho moderno.</li></p>
+      <p><strong>Uso para Colombia:</strong> <li>Esta resolución es el pilar central del argumento colombiano. Citar su lenguaje textual en discursos formales.</li></p>
+    </div>
+  </div>
+
+  <div class="resolution-box">
+    <div class="resolution-number">RESOLUCIÓN 3160 (XXVIII) — 14 de diciembre de 1973</div>
+    <div class="resolution-title">Cuestión de las Islas Malvinas</div>
+    <div class="resolution-body">
+      <p><strong>Aprobada con:</strong><li> 116 votos a favor, 0 en contra, 14 abstenciones.</li></p>
+      <p><strong>Contenido:</strong><li> Urgió a Argentina y al Reino Unido a acelerar las negociaciones, "reconociendo la importancia de que Argentina y el RU tomen en cuenta los intereses de la población de las Islas Malvinas". Reafirmó la Res. 2065. Mostró el apoyo creciente de la AG al proceso negociador.</li></p>
+    </div>
+  </div>
+
+  <div class="resolution-box">
+    <div class="resolution-number">RESOLUCIÓN 31/49 — 1 de diciembre de 1976</div>
+    <div class="resolution-title">Cuestión de las Islas Malvinas</div>
+    <div class="resolution-body">
+      <p><strong>Relevancia especial:</strong> <li>Instó a ambas partes a "abstenerse de tomar decisiones que entrañen la introducción de modificaciones unilaterales en la situación mientras las islas estén pasando por el proceso recomendado" en resoluciones anteriores. Esta disposición adquirió retroactiva importancia tras los cambios constitucionales y administrativos del Reino Unido en las islas (ej.: Constitución de las Islas Malvinas de 1985 y 2009), que Argentina interpreta como violaciones de esta resolución.</li></p>
+    </div>
+  </div>
+
+  <div class="resolution-box">
+    <div class="resolution-number">RESOLUCIÓN 37/9 — 4 de noviembre de 1982</div>
+    <div class="resolution-title">Cuestión de las Islas Malvinas (post-guerra)</div>
+    <div class="resolution-body">
+      <p><strong>Contexto:</strong> <li>Aprobada apenas 5 meses después del fin de la guerra. 90 votos a favor, 12 en contra, 52 abstenciones. Notable que EE.UU. votó a favor (buscando recomponer vínculos con América Latina después de apoyar al Reino Unido en la guerra).</li></p>
+      <p><strong>Importancia:</strong> <li>Representó la reafirmación post-bélica del mandato de negociación, dejando en claro que la victoria militar no zanjó la disputa de soberanía. Subrayó la urgencia de reanudar negociaciones.</li></p>
+    </div>
+  </div>
+
+  <h3>4.2 Comité Especial de Descolonización (C-24)</h3>
+  <p>El C-24 (Comité Especial sobre la Situación con respecto a la Aplicación de la Declaración sobre la Concesión de la Independencia a los Países y Pueblos Coloniales) fue creado por la Res. 1654 (XVI) de 1961. Integrado por 29 miembros, examina anualmente los 17 territorios no autónomos de la lista ONU, incluyendo las Malvinas. Sus resoluciones son aprobadas generalmente por consenso, lo que les confiere legitimidad política aunque no sean vinculantes.</p>
+  <p>En junio de 2025, el C-24 aprobó la resolución <strong>A/AC.109/2025/L.8</strong>, patrocinada por Bolivia, Chile, Cuba, Ecuador, Nicaragua y Venezuela, que reiteró el llamado a negociaciones bilaterales urgentes. La resolución fue adoptada por consenso, lo que implica que ningún Estado la bloqueó explícitamente, aunque el Reino Unido regularmente expresa sus reservas.</p>
+
+  <div class="callout callout-colombia">
+    <div class="callout-title">🇨🇴 Colombia en el C-24</div>
+    <p>Colombia no es miembro permanente del C-24, pero participa como observador y contribuye al debate de la AG4 donde las resoluciones del C-24 se reciben y se discuten. En la OEA, Colombia ha apoyado consistentemente las declaraciones sobre Malvinas, incluyendo la referencia al "Consenso de Brasilia" de los Ministros de Defensa y Relaciones Exteriores, en la que el canciller colombiano recordó ese pronunciamiento en la Asamblea de la OEA donde se aprobó la declaración sobre Malvinas.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 5 ============================== -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <span class="section-number">§ 05 ★</span>
+    <h2 class="section-title">Posición de Colombia — Sección Estratégica Principal</h2>
+  </div>
+
+  <div class="callout callout-important">
+    <div class="callout-title">★ Esta es la sección más importante del documento</div>
+    <p>Todo lo demás es contexto. Esta sección define qué dice Colombia, por qué lo dice, cómo lo defiende y cómo negocia. Memorizar los argumentos de las secciones 5.3–5.5.</p>
+  </div>
+
+  <h3>5.1 Política Exterior Histórica de Colombia sobre Malvinas</h3>
+  <p>Colombia ha mantenido históricamente una posición de <strong>apoyo a la negociación bilateral</strong> entre Argentina y el Reino Unido para resolver la disputa de soberanía, enmarcada en el respeto al derecho internacional y a los principios de la Carta de la ONU. Esta posición se sustenta en los siguientes pilares:</p>
+  <ul class="styled">
+    <li>Apoyo sistemático en la OEA a las declaraciones sobre Malvinas (la delegación colombiana ha recordado el "Consenso de Brasilia" en declaraciones OEA)</li>
+    <li>Participación en el CELAC, foro latinoamericano que apoya invariablemente la posición argentina</li>
+    <li>Tradición diplomática colombiana de no intervención pero de adhesión al multilateralismo y al derecho internacional</li>
+    <li>En octubre de 2022, la Cancillería argentina registró que el Secretario de Malvinas, Antártida y Atlántico Sur realizó visita oficial a Bogotá, donde se "fortaleció el apoyo colombiano" al reclamo argentino, incluyendo una conferencia en la Academia Diplomática colombiana con 39 aspirantes diplomáticos</li>
+  </ul>
+
+  <h3>5.2 Posición Actual Oficial (Gobierno Petro, 2022–2026)</h3>
+  <p>El gobierno del presidente Gustavo Petro, caracterizado por una política exterior más activa en foros multilaterales y con énfasis en la soberanía latinoamericana, ha continuado y profundizado el apoyo colombiano a la posición argentina. El Viceministerio de Relaciones Exteriores, bajo la dirección del Canciller Luis Gilberto Murillo (hasta 2024) y la Canciller Rosa Yolanda Villavicencio (2025), ha mantenido la línea de respaldo a la solución negociada de la controversia.</p>
+  <p>Colombia ha participado activamente en las instancias del CELAC, el G-77+China, la Cumbre Iberoamericana y la OEA donde se han aprobado declaraciones de apoyo a la Argentina. En la XXIX Cumbre Iberoamericana (Cuenca, noviembre 2024), Colombia fue parte del comunicado especial que reafirmó la necesidad de negociación bilateral.</p>
+
+  <h3>5.3 Intereses Estratégicos de Colombia en el Tema</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dimensión</th><th>Interés Colombiano</th><th>Relevancia para AG4</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Solidaridad latinoamericana</td>
+          <td>Colombia busca posicionarse como actor constructivo en América Latina; apoyar a Argentina fortalece la cohesión regional y el liderazgo colombiano</td>
+          <td>Alta — permite presentarse como voz de la región</td>
+        </tr>
+        <tr>
+          <td>Precedente de soberanía</td>
+          <td>Colombia defiende su propia soberanía frente a fallos adversos (caso CIJ con Nicaragua). La primacía del título histórico sobre la administración efectiva le es útil</td>
+          <td>Alta — argumento de coherencia jurídica</td>
+        </tr>
+        <tr>
+          <td>Derecho internacional</td>
+          <td>Colombia tiene interés en que el DI sea respetado como sistema normativo; la impunidad del colonialismo debilita el sistema que también la protege a ella</td>
+          <td>Alta — argumento sistémico</td>
+        </tr>
+        <tr>
+          <td>Atlántico Sur</td>
+          <td>Colombia tiene costas en el Atlántico (departamentos de La Guajira al Urabá). La militarización del Atlántico Sur por parte del Reino Unido afecta la seguridad regional</td>
+          <td>Media — puede mencionarse con cautela</td>
+        </tr>
+        <tr>
+          <td>Comercio con RU</td>
+          <td>El Reino Unido es socio comercial de Colombia (TLC Colombia-RU vigente). Esto exige que Colombia module su lenguaje para no generar fricciones innecesarias</td>
+          <td>Media — requiere equilibrio diplomático</td>
+        </tr>
+        <tr>
+          <td>OCDE y relaciones con Occidente</td>
+          <td>Colombia es candidata a la OCDE; el RU es miembro. La posición de Colombia no debe comprometer este proceso</td>
+          <td>Media — argumento de cautela</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.4 Colombia y el Caso Nicaragua-CIJ: El Argumento Más Poderoso</h3>
+  <p>Este es el argumento estratégico más sofisticado disponible para Colombia, y debe usarse con precisión quirúrgica.</p>
+  <p>La Corte Internacional de Justicia (CIJ) emitió su fallo en el caso <strong>Nicaragua c. Colombia</strong> (Controversia territorial y marítima) el <strong>19 de noviembre de 2012</strong>. La CIJ reconoció la soberanía colombiana sobre las islas disputadas (San Andrés, Providencia, Santa Catalina y los cayos), pero modificó sustancialmente la delimitación marítima en favor de Nicaragua, otorgándole a Nicaragua zonas marítimas que Colombia consideraba propias. Colombia rechazó inicialmente los alcances del fallo, y posteriormente aceptó su jurisdicción de forma condicionada.</p>
+
+  <div class="callout callout-colombia">
+    <div class="callout-title">🇨🇴 Cómo Usar el Caso Nicaragua-Colombia Estratégicamente</div>
+    <p><strong>Argumento de coherencia soberana:</strong> Colombia, habiendo defendido su título sobre islas basándose en el derecho histórico y la sucesión colonial española, comprende la importancia del uti possidetis juris como principio rector del derecho territorial latinoamericano. Esta misma lógica sustenta el reclamo argentino sobre Malvinas. Colombia no puede defender su propio título histórico en San Andrés y luego negar su validez en el caso Malvinas.</p>
+    <p><strong>Argumento sobre la CIJ:</strong> El fallo sobre Colombia demuestra que la CIJ evalúa títulos históricos, no solo administración efectiva. Colombia sabe que la ocupación prolongada no siempre consolida soberanía. Este es exactamente el argumento argentino.</p>
+    <p><strong>Argumento sobre negociación vs. imposición:</strong> Colombia experimentó cómo una solución impuesta unilateralmente (el fallo) genera tensiones. Ello refuerza la preferencia colombiana por la negociación bilateral voluntaria en el caso Malvinas.</p>
+  </div>
+
+  <h4>Fallos CIJ relevantes para el Caso Nicaragua-Colombia</h4>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Fallo/Resolución</th><th>Fecha</th><th>Contenido</th><th>Aplicación a Malvinas</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nicaragua c. Colombia (Fondo)</td>
+          <td>19-11-2012</td>
+          <td>CIJ reconoció soberanía colombiana sobre las islas y redefinió delimitación marítima</td>
+          <td>Principio uti possidetis válido; ocupación no siempre supera título histórico</td>
+        </tr>
+        <tr>
+          <td>Nicaragua c. Colombia (Plataforma)</td>
+          <td>17-03-2016</td>
+          <td>CIJ se declaró competente para nueva demanda sobre plataforma continental</td>
+          <td>Disputas territoriales requieren solución negociada o jurisdicción tercera; no statu quo</td>
+        </tr>
+        <tr>
+          <td>Nicaragua c. Colombia (2022)</td>
+          <td>21-04-2022</td>
+          <td>Nueva delimitación de plataforma continental extendida</td>
+          <td>Reafirma que DI exige resolución definitiva de disputas de soberanía</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.5 Estrategia Diplomática Recomendada para Colombia en AG4</h3>
+
+  <h4>Línea argumentativa ideal</h4>
+  <ul class="styled">
+    <li><strong>Apertura:</strong> Colombia reafirma su compromiso con el derecho internacional, la Carta de la ONU y el proceso de descolonización como legado histórico irrenunciable</li>
+    <li><strong>Principio central:</strong> Colombia apoya la reanudación inmediata de negociaciones bilaterales entre Argentina y el Reino Unido, conforme a las resoluciones 2065 (XX) y 3160 (XXVIII) de la AG</li>
+    <li><strong>Argumento histórico:</strong> El uti possidetis juris es el principio rector del derecho territorial latinoamericano; el título argentino sobre Malvinas deriva directamente de la herencia del Virreinato del Río de la Plata</li>
+    <li><strong>Argumento colonial:</strong> La ocupación de 1833 fue un acto de fuerza ilegítimo; la Carta de la ONU prohíbe la adquisición de territorio por la fuerza (Art. 2.4)</li>
+    <li><strong>Argumento sobre autodeterminación:</strong> Los isleños actuales no han sido reconocidos como "pueblo" por la ONU; la Res. 2065 habla de "intereses", no "deseos"; la autodeterminación no aplica a poblaciones implantadas por potencias coloniales</li>
+    <li><strong>Argumento sistémico:</strong> El respeto al derecho internacional beneficia a todos los Estados, incluyendo a Colombia, que defiende su propio título soberano sobre islas en el Caribe</li>
+  </ul>
+
+  <h4>Qué debe evitar Colombia</h4>
+  <ul class="styled">
+    <li>Usar lenguaje demasiado agresivo contra el Reino Unido (riesgo para relaciones bilaterales y proceso OCDE)</li>
+    <li>Comprometer posiciones que luego sean invocadas en contra de Colombia en sus propias disputas</li>
+    <li>Hacer promesas de apoyo a una posición extrema que complique la negociación de una resolución de consenso</li>
+    <li>Ignorar los intereses de la población isleña (hacerlo sería perder legitimidad en el debate)</li>
+    <li>Presentarse como vocero exclusivo de Argentina en vez de como defensor del derecho internacional</li>
+  </ul>
+
+  <h4>Cómo responder preguntas difíciles sobre Colombia</h4>
+  <div class="qa-item">
+    <div class="qa-question">¿Por qué Colombia apoya a Argentina cuando tiene sus propias disputas territoriales con Nicaragua?</div>
+    <div class="qa-answer">Colombia apoya el derecho internacional, no posiciones nacionales. El principio de uti possidetis juris que defiende Colombia en sus propias disputas es el mismo que sustenta el reclamo argentino. La coherencia jurídica exige que Colombia apoye la aplicación uniforme de estos principios.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-question">¿No es Colombia socio comercial del Reino Unido?</div>
+    <div class="qa-answer">Colombia mantiene excelentes relaciones con el Reino Unido y las valora profundamente. Precisamente por ello, Colombia invita al RU a cumplir sus obligaciones bajo el derecho internacional y a reanudar las negociaciones, lo que reforzaría la credibilidad y el liderazgo británico en el mundo.</div>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 6 ============================== -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <span class="section-number">§ 06</span>
+    <h2 class="section-title">Recursos Naturales y Geopolítica del Atlántico Sur</h2>
+  </div>
+
+  <h3>6.1 Recursos Naturales</h3>
+  <h4>Hidrocarburos</h4>
+  <p>Las aguas circundantes a las Islas Malvinas contienen reservas significativas de petróleo y gas natural. El campo petrolífero Sea Lion, desarrollado por la empresa Navitas Petroleum (con sede en Israel), es el proyecto más avanzado, con reservas estimadas de más de 300 millones de barriles. En 2026, el presidente Milei criticó el desarrollo unilateral de este campo por parte del Reino Unido sin participación argentina, en el marco de la campaña diplomática por las islas. Esta explotación viola, según Argentina, la Res. 31/49 que prohíbe modificaciones unilaterales de la situación durante el proceso negociador.</p>
+
+  <h4>Recursos pesqueros</h4>
+  <p>Las aguas circundantes a las Malvinas son unas de las más ricas del mundo en recursos pesqueros, especialmente calamar (Illex argentinus y Loligo gahi), merluza y centolla. El RU otorga licencias de pesca en estas aguas generando ingresos fiscales para el gobierno de las islas de decenas de millones de dólares anuales. Argentina considera estas licencias ilegítimas y ha protestado repetidamente contra ellas.</p>
+
+  <h4>Antártida y el Atlántico Sur</h4>
+  <p>Las Malvinas son una plataforma estratégica para la proyección hacia la Antártida. Argentina, Chile y el Reino Unido realizan reclamaciones soberanas superpuestas en el continente blanco. El Tratado Antártico (1959) congela las reclamaciones existentes, pero la posesión de las Malvinas es relevante como base logística. La <strong>Base Aérea Mount Pleasant</strong>, construida por el Reino Unido tras la guerra de 1982, es capaz de albergar aviones de combate avanzados y proyectar poder en toda la región.</p>
+
+  <h3>6.2 Militarización del Atlántico Sur</h3>
+  <p>La presencia militar británica en las islas es uno de los argumentos más frecuentemente citados por Argentina y sus aliados en foros multilaterales. Las fuerzas armadas del RU en las islas incluyen: el Regimiento de las Malvinas (Royal Gibraltar Regiment), una flota de aviones Typhoon, sistemas de misiles, buques de la Royal Navy y aproximadamente 1.200–1.500 militares. Argentina denuncia que esta militarización es incompatible con la Zona de Paz y Cooperación del Atlántico Sur (ZOPACAS), creada por la Res. AG 41/11 de 1986.</p>
+
+  <div class="callout callout-colombia">
+    <div class="callout-title">🇨🇴 Argumento sobre Militarización para Colombia</div>
+    <p>Colombia puede mencionar la ZOPACAS como marco regional que establece el Atlántico Sur como zona de paz, libre de armas nucleares y de militarización innecesaria. La base militar británica en las Malvinas es percibida por muchos Estados de la región como una amenaza a ese principio. Colombia, sin entrar en confrontación directa con el RU, puede recordar la vigencia de la ZOPACAS en su argumentación.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 7 ============================== -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <span class="section-number">§ 07</span>
+    <h2 class="section-title">Relaciones Bilaterales de Colombia</h2>
+  </div>
+
+  <h3>7.1 Colombia–Argentina</h3>
+  <p>Las relaciones entre Colombia y Argentina son históricamente amistosas y se han fortalecido en los últimos años. Ambos países comparten membresía en la OEA, el CELAC, el G-77, la ALADI y la UNOSGHA (Unión de Naciones Suramericanas). Los intercambios comerciales son considerables: Argentina es un proveedor importante de alimentos, granos y manufacturas para Colombia, mientras que Colombia exporta petróleo, carbón, café y productos industriales hacia Argentina.</p>
+  <p>En materia diplomática, Colombia ha apoyado sistemáticamente las declaraciones de apoyo argentino sobre Malvinas en la OEA y otros foros regionales. La visita del Secretario de Malvinas argentino a Bogotá en 2022 reforzó este vínculo. Bajo el gobierno Petro, las relaciones se han caracterizado por una mayor convergencia ideológica y por el énfasis compartido en soberanía latinoamericana y multilateralismo.</p>
+
+  <h3>7.2 Colombia–Reino Unido</h3>
+  <p>Colombia mantiene relaciones diplomáticas plenas con el Reino Unido, profundizadas por la cooperación en materia de seguridad (narcotráfico, lucha contra el crimen organizado), cooperación al desarrollo y relaciones comerciales. El <strong>Acuerdo de Comercio entre Colombia y el Reino Unido</strong> (en vigor desde 2021, post-Brexit) preservó las condiciones del anterior TLC entre Colombia y la UE, reflejando el interés mutuo en mantener vínculos económicos sólidos.</p>
+  <p>Este vínculo con el Reino Unido obliga a Colombia a calibrar cuidadosamente su lenguaje en AG4: puede apoyar la posición argentina sin atacar frontalmente al RU, enmarcando siempre sus intervenciones en el respeto al derecho internacional y al sistema multilateral.</p>
+
+  <div class="callout callout-strategy">
+    <div class="callout-title">▶ Estrategia Bilateral</div>
+    <p>Colombia debe presentarse como un <em>actor de buena fe que quiere una solución pacífica</em>, no como adversario del RU. El lenguaje ideal es: "Colombia, en consonancia con su vocación multilateralista y su respeto al derecho internacional, llama a ambas partes a cumplir con las resoluciones de la Asamblea General..." — así Colombia lidera sin antagonizar.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 8 ============================== -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <span class="section-number">§ 08</span>
+    <h2 class="section-title">Comparaciones Internacionales</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Caso</th><th>Similitudes con Malvinas</th><th>Diferencias Clave</th><th>¿Útil para Colombia?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gibraltar</strong></td>
+          <td>Disputa España–RU; territorio listado en ONU; referencias a integridad territorial; el C-24 trató ambos casos</td>
+          <td>Gibraltar fue cedido por tratado (Utrecht, 1713); tiene población histórica más antigua; referéndum favorable al RU</td>
+          <td>✅ Útil — muestra patrón colonial británico; ambos casos requieren negociación RU-Estado reclamante</td>
+        </tr>
+        <tr>
+          <td><strong>Sahara Occidental</strong></td>
+          <td>Territorio no autónomo; reclamación por Estado soberano (Marruecos); población desplazada; C-24 activo</td>
+          <td>No hay Estado ocupante europeo; múltiples partes; Frente Polisario como actor no estatal; OUA involucrada</td>
+          <td>⚠ Usar con cautela — el caso es más complejo y podría generar debates sobre soberanía que no benefician</td>
+        </tr>
+        <tr>
+          <td><strong>Nueva Caledonia</strong></td>
+          <td>Territorio francés de ultramar; ONU lo supervisa; referéndums de autodeterminación; población mixta</td>
+          <td>Proceso descolonizador consensuado; referéndums han resultado pro-Francia (2018, 2020, 2021); la metrópoli participó activamente</td>
+          <td>⚠ Cuidado — el RU podría invocar este caso para defender referéndum. Colombia debe diferenciarlo mostrando que la población de Malvinas fue implantada violentamente</td>
+        </tr>
+        <tr>
+          <td><strong>Timor Oriental</strong></td>
+          <td>Descolonización tardía; ocupación ilegal (Indonesia); ONU articuló proceso de independencia</td>
+          <td>El pueblo timorense era pre-existente a la ocupación; hubo genocidio; proceso terminó en independencia</td>
+          <td>✅ Parcialmente útil — muestra que la ONU puede articular soluciones a ocupaciones ilegales</td>
+        </tr>
+        <tr>
+          <td><strong>Belice–Guatemala</strong></td>
+          <td>Disputa territorial latinoamericana; base colonial; negociación bilateral; papel OEA y ONU</td>
+          <td>Guatemala reclamó sobre todo por tratado y no por principio de uti possidetis; diferente estructura jurídica</td>
+          <td>✅ Modestamente útil — ejemplo de que disputas coloniales latinoamericanas se resuelven por negociación</td>
+        </tr>
+        <tr>
+          <td><strong>Nicaragua–Colombia (CIJ)</strong></td>
+          <td>Disputa entre Estado latinoamericano y potencia regional; títulos históricos; islas; CIJ</td>
+          <td>No hay potencia colonial externa; ambas partes son latinoamericanas; la disputa fue resuelta judicialmente, no por ocupación colonial</td>
+          <td>✅✅ MUY útil — argumento de coherencia jurídica para Colombia; ver sección 5.4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-strategy">
+    <div class="callout-title">▶ Resumen Estratégico para Colombia</div>
+    <p><strong>Usar:</strong> Gibraltar (patrón colonial RU), Nicaragua-Colombia (coherencia propia), Timor (resolución de ocupaciones ilegales). <strong>Evitar o neutralizar:</strong> Nueva Caledonia (riesgo de referéndum como argumento), Sahara Occidental (complejidad que puede desviar el debate). <strong>Nunca equiparar:</strong> las Malvinas con ningún caso de secesión o separatismo, pues eso beneficia la narrativa británica.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 9 ============================== -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <span class="section-number">§ 09</span>
+    <h2 class="section-title">Contexto Contemporáneo 2024–2026</h2>
+  </div>
+
+  <h3>9.1 El Giro de EE.UU. (Abril 2026)</h3>
+  <p>En abril de 2026, medios internacionales reportaron que el Pentágono habría circulado un correo electrónico sugiriendo que Estados Unidos podría revisar su posición de apoyo al Reino Unido sobre las Malvinas. El canciller argentino Pablo Quirno celebró el hecho y reafirmó la posición argentina. El gobierno británico respondió inmediatamente: un portavoz de Downing Street declaró que "las islas Malvinas/Falklands han votado abrumadoramente a favor de seguir siendo un territorio británico y el Reino Unido siempre defenderá su derecho a la autodeterminación." El episodio no resultó en un cambio formal de política de EE.UU., pero generó debate diplomático significativo.</p>
+
+  <div class="callout callout-colombia">
+    <div class="callout-title">🇨🇴 Relevancia para Colombia en AG4</div>
+    <p>Si EE.UU. modifica su posición —aunque sea parcialmente— el equilibrio en AG4 se alteraría de forma significativa. Colombia debe estar atenta a este desarrollo. En su discurso, puede mencionar que existe un creciente reconocimiento internacional de la necesidad de reanudación de negociaciones, sin atribuirle posiciones específicas a EE.UU. antes de que sean confirmadas oficialmente.</p>
+  </div>
+
+  <h3>9.2 Resolución C-24, Junio 2025</h3>
+  <p>El Comité Especial de Descolonización aprobó en junio de 2025, por consenso, la resolución A/AC.109/2025/L.8 (patrocinada por Bolivia, Chile, Cuba, Ecuador, Nicaragua y Venezuela), que reiteró el llamado a Argentina y al Reino Unido a reanudar las negociaciones bilaterales a la mayor brevedad. Colombia no co-patrocinó la resolución pero tampoco la bloqueó. El representante de Uruguay, en nombre del MERCOSUR, recordó que la declaración de apoyo ha sido renovada en todas las cumbres del bloque hasta 2024 (la más reciente en Montevideo).</p>
+
+  <h3>9.3 Declaraciones del Gobierno Milei (2024–2025)</h3>
+  <p>El presidente Javier Milei, pese a su distanciamiento ideológico de los gobiernos de izquierda latinoamericanos, ha mantenido la causa Malvinas como política de Estado. En septiembre de 2024, en su discurso ante la 79ª AG-ONU, afirmó: "Tampoco la organización ha cumplido satisfactoriamente su misión de defender la soberanía territorial de sus integrantes, como sabemos los argentinos de primera mano, en la relación con las Islas Malvinas." El 3 de enero de 2025, el gobierno emitió un comunicado reafirmando sus "legítimos e imprescriptibles derechos soberanos" sobre Malvinas y los espacios marítimos circundantes.</p>
+
+  <h3>9.4 Explotación de Hidrocarburos y Proyecto Sea Lion</h3>
+  <p>El campo petrolífero Sea Lion, en manos de la empresa Navitas Petroleum, avanza hacia producción. Argentina denuncia que este desarrollo unilateral viola las resoluciones ONU (especialmente la Res. 31/49) que prohíben modificaciones unilaterales mientras se desarrolla el proceso recomendado. El presidente Milei citó este proyecto en sus críticas al accionar británico en la región.</p>
+
+  <h3>9.5 XXIX Cumbre Iberoamericana (Cuenca, noviembre 2024)</h3>
+  <p>Los países firmantes del Comunicado Especial sobre Malvinas reafirmaron la necesidad de negociación bilateral. Colombia fue parte de este comunicado, consolidando su alineación con la posición latinoamericana.</p>
+
+  <h3>9.6 G-77 + China, Declaración Ministerial 2025</h3>
+  <p>La declaración ministerial del G-77+China de 2025 incluyó nuevamente la cuestión Malvinas, respaldando la necesidad de reanudar negociaciones. Colombia, como miembro del G-77, fue parte de este pronunciamiento.</p>
+</div>
+
+<!-- ============================== SECCIÓN 10 ============================== -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <span class="section-number">§ 10</span>
+    <h2 class="section-title">Posibles Soluciones Diplomáticas</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Fórmula</th><th>Descripción</th><th>Viabilidad</th><th>Obstáculos</th><th>Opinión Colombiana</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Soberanía argentina plena</strong></td>
+          <td>Transferencia completa de soberanía a Argentina, con garantías para la población isleña</td>
+          <td>Muy baja en el corto plazo</td>
+          <td>Rechazo isleño; voluntad política británica; statu quo post-1982</td>
+          <td>Ideal a largo plazo; Colombia apoya el objetivo pero es realista sobre el proceso</td>
+        </tr>
+        <tr>
+          <td><strong>Soberanía compartida</strong></td>
+          <td>Administración conjunta Argentina-RU; soberanía dividida o compartida por período de tiempo</td>
+          <td>Baja-media</td>
+          <td>Argentina y RU han descartado esta fórmula; los isleños la rechazan</td>
+          <td>Colombia podría apoyarla como medida transitoria si conduce a la solución definitiva</td>
+        </tr>
+        <tr>
+          <td><strong>Administración conjunta</strong></td>
+          <td>Gestión compartida de recursos naturales y servicios sin resolución de soberanía</td>
+          <td>Media</td>
+          <td>Argentina considera que legitima el statu quo; RU no ve necesidad de cambio</td>
+          <td>Útil como medida de confianza; no como solución final</td>
+        </tr>
+        <tr>
+          <td><strong>Congelamiento de soberanía</strong></td>
+          <td>Modelo Hong Kong/Antártida: suspender la disputa por 50–99 años mientras se coopera</td>
+          <td>Baja</td>
+          <td>Argentina rechaza cualquier solución que congele el reclamo; los isleños rechazarían la incertidumbre</td>
+          <td>Colombia no apoyaría esta fórmula pues perpetúa la situación colonial</td>
+        </tr>
+        <tr>
+          <td><strong>Negociación bilateral reanudada</strong></td>
+          <td>RU y Argentina retoman diálogos formales sobre soberanía suspendidos desde 1982</td>
+          <td>Alta (en principio)</td>
+          <td>RU condiciona al "deseo" isleño; Argentina no acepta esa condición</td>
+          <td>✅ Esta es la posición colombiana: la negociación bilateral es el camino obligatorio</td>
+        </tr>
+        <tr>
+          <td><strong>Mediación de tercero</strong></td>
+          <td>Intervención de la ONU, un Estado amigo o la CIJ como facilitador</td>
+          <td>Media</td>
+          <td>RU rechaza someter el caso a la CIJ; Argentina ha estado abierta a la mediación</td>
+          <td>Colombia podría ofrecerse como facilitador o apoyar la mediación de la ONU</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-important">
+    <div class="callout-title">★ Posición Colombiana sobre Soluciones</div>
+    <p>Colombia apoya inequívocamente la reanudación de negociaciones bilaterales directas entre Argentina y el RU, sin precondiciones ni condicionamientos sobre el resultado. Cualquier resolución que Colombia apoye debe: (1) llamar a negociaciones sin demora; (2) respetar los intereses de la población isleña; (3) no conferir a esa población derecho de veto; y (4) enmarcar la solución en las resoluciones previas de la AG.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 11 ============================== -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <span class="section-number">§ 11</span>
+    <h2 class="section-title">Estrategia de Debate MUN</h2>
+  </div>
+
+  <h3>11.1 Discurso Formal de Apertura (Modelo)</h3>
+  <div class="resolution-box">
+    <div class="resolution-title">Modelo de Discurso de Apertura — Colombia en AG4</div>
+    <div class="resolution-body">
+      <p><em><li>Señor/a Presidente/a, distinguidas delegaciones:</em></p>
+      <p><li>Colombia hace uso de la palabra para reafirmar su compromiso irrevocable con los principios de la Carta de las Naciones Unidas, el derecho internacional y el proceso de descolonización que esta Asamblea ha impulsado durante más de seis décadas.</li></p>
+      <p><li>La cuestión de las Islas Malvinas no es meramente una disputa bilateral entre dos Estados. Es, en esencia, un capítulo aún no cerrado del colonialismo europeo en América Latina; un conflicto cuya resolución tiene implicancias sistémicas para el orden jurídico internacional que todos los Estados miembros tenemos interés en preservar.</li></p>
+      <p><li>La Asamblea General, en su histórica Resolución 2065 (XX), tomó nota de la existencia de una disputa de soberanía e invitó a los Gobiernos de la Argentina y del Reino Unido a negociar su resolución pacífica teniendo en cuenta los <em>intereses</em> —y Colombia subraya ese término con toda la precisión jurídica que merece— los intereses de la población isleña. No sus deseos. No su poder de veto. Sus intereses, que son perfectamente conciliables con la restauración de la soberanía argentina.</li></p>
+      <p><li>Colombia, que conoce de primera mano lo que significa defender el propio título soberano sobre islas en el Caribe frente a reclamaciones internacionales, afirma con autoridad propia que el principio de uti possidetis juris es la columna vertebral del orden territorial latinoamericano, y que su aplicación coherente exige reconocer el legítimo título argentino sobre las Malvinas.</li></p>
+      <p><li>Por todo ello, Colombia insta a ambas partes a reanudar sin demora las negociaciones bilaterales y llama a esta Comisión a aprobar una resolución que refleje el consenso de la comunidad internacional: el camino hacia la paz pasa por el diálogo, la buena fe y el respeto al derecho internacional. Muchas gracias.</li></p>
+    </div>
+  </div>
+
+  <h3>11.2 Puntos Clave para Caucus Moderados (60–90 segundos)</h3>
+  <ul class="styled">
+    <li><strong>"La Res. 2065 distingue entre 'intereses' y 'deseos'."</strong> Señalar esta diferencia lingüística es siempre efectivo y técnicamente sólido.</li>
+    <li><strong>"190+ años de protesta ininterrumpida impiden la prescripción."</strong> Argumento jurídico conciso y difícil de refutar.</li>
+    <li><strong>"La ONU nunca ha reconocido a los isleños como 'pueblo' a efectos de autodeterminación."</strong> Argumento institucional poderoso.</li>
+    <li><strong>"El Art. 2.4 de la Carta prohíbe la adquisición de territorio por la fuerza: la ocupación de 1833 fue exactamente eso."</strong> Principio fundamental del derecho internacional.</li>
+    <li><strong>"Colombia apoya al derecho internacional, no a una parte en particular."</strong> Posición de principio que desarma acusaciones de parcialidad.</li>
+  </ul>
+
+  <h3>11.3 Estrategia de Caucus No Moderados — Bloques y Negociación</h3>
+  <h4>Bloque natural de Colombia</h4>
+  <p>Colombia debe alinearse con el bloque latinoamericano y caribeño (CELAC/CARICOM), el Grupo Africano y los países del G-77 que apoyan la negociación bilateral. Con Argentina, Colombia puede coordinar la redacción de resoluciones. Con Brasil, México, Chile, Cuba y Venezuela puede construir un bloque amplio.</p>
+
+  <h4>Estrategia frente al bloque pro-RU</h4>
+  <p>El RU, Australia, Nueva Zelanda, Canadá y otros miembros del Commonwealth defenderán la autodeterminación de los isleños. Colombia debe contrarrestar este argumento con la distinción "población implantada vs. pueblo". No atacar frontalmente al RU; en cambio, encuadrar el debate como una cuestión de legalidad internacional, no de preferencias políticas.</p>
+
+  <h4>Países clave a convencer</h4>
+  <ul class="styled">
+    <li><strong>Estados Unidos:</strong> Con el posible giro de posición (2026), puede apoyar llamadas a negociación sin comprometer apoyo al RU. Enfatizar el multilateralismo y la estabilidad regional.</li>
+    <li><strong>Países de Europa Continental (Francia, Alemania, Italia):</strong> No tienen interés directo; enfatizar respeto al DI y a las resoluciones ONU.</li>
+    <li><strong>India, Sudáfrica, Nigeria:</strong> Tradición anticolonial fuerte; reforzar el argumento descolonizador.</li>
+  </ul>
+</div>
+
+<!-- ============================== SECCIÓN 12 ============================== -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <span class="section-number">§ 12</span>
+    <h2 class="section-title">Preguntas Difíciles y Respuestas Estratégicas</h2>
+  </div>
+
+  <h3>Desde delegaciones pro-argentinas / latinoamericanas</h3>
+  <div class="qa-item">
+    <div class="qa-question">¿Por qué Colombia no co-patrocina la resolución del C-24 sobre Malvinas como lo hacen Bolivia, Chile, Cuba y Venezuela?</div>
+    <div class="qa-answer">Colombia apoya los objetivos de esa resolución y ha manifestado coherentemente su respaldo a la posición argentina en múltiples foros (OEA, CELAC, Cumbre Iberoamericana, G-77). La decisión sobre co-patrocinio responde a consideraciones de política exterior integral. Lo que importa es la posición de principio: Colombia apoya la negociación bilateral y el mandato de las resoluciones de la AG.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-question">¿Apoya Colombia explícitamente la soberanía argentina sobre las Malvinas?</div>
+    <div class="qa-answer">Colombia apoya el proceso establecido por las resoluciones de la Asamblea General: negociación bilateral que tenga en cuenta el título histórico argentino. La determinación final de la soberanía corresponde al resultado de esas negociaciones. Lo que Colombia afirma inequívocamente es que la situación actual es inaceptable desde el punto de vista del derecho internacional y que el RU tiene la obligación de negociar.</div>
+  </div>
+
+  <h3>Desde el Reino Unido / Commonwealth</h3>
+  <div class="qa-item">
+    <div class="qa-question">¿Por qué ignorar el referéndum de 2013 en el que el 99.8% de los isleños votó por permanecer bajo soberanía británica?</div>
+    <div class="qa-answer">Colombia respeta las expresiones de preferencia de las comunidades; sin embargo, el derecho internacional es claro: la autodeterminación se aplica a "pueblos" en el sentido técnico-jurídico del término. Las Naciones Unidas no han reconocido a la población isleña actual —mayoritariamente descendiente de colonos implantados por el RU tras la expulsión ilegal de la administración argentina en 1833— como un "pueblo" con ese derecho específico. Además, la Res. 2065 (XX) habla de "intereses" de la población, no de sus "deseos", una distinción que la propia AG consideró fundamental en 1965 y que Colombia respeta.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-question">¿No está Colombia siendo hipócrita al defender la integridad territorial argentina cuando Colombia misma ha perdido territorio frente a Nicaragua en la CIJ?</div>
+    <div class="qa-answer">Colombia precisamente, al haber experimentado en carne propia lo que significa una disputa territorial ante la CIJ, valora profundamente el Estado de derecho internacional. El fallo Nicaragua-Colombia fue asumido dentro del marco del DI. En el caso Malvinas, no existe ese marco procesal porque el RU rechaza la jurisdicción de la CIJ sobre esta disputa y se niega a negociar. Colombia no defiende a Argentina porque sea su aliada; Colombia defiende que todas las disputas territoriales deben resolverse conforme al derecho internacional.</div>
+  </div>
+
+  <h3>Desde países neutrales / occidentales</h3>
+  <div class="qa-item">
+    <div class="qa-question">¿No es este un conflicto bilateral que no corresponde resolver en un foro multilateral?</div>
+    <div class="qa-answer">Es precisamente porque el Reino Unido se niega a negociar bilateralmente que el multilateralismo es indispensable. La Asamblea General tiene el mandato de promover la descolonización —uno de los propósitos fundacionales de la ONU— y las Malvinas figuran en la lista oficial de territorios no autónomos. Esta Comisión es el foro legítimo por antonomasia para tratar este asunto.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-question">¿Cómo puede Colombia apoyar la posición argentina cuando el gobierno Milei tiene posiciones tan diferentes a las del gobierno Petro?</div>
+    <div class="qa-answer">La cuestión Malvinas es una política de Estado argentina, no una política de partido. Ha sido sostenida por todos los gobiernos argentinos desde 1833, sin distinción ideológica. Colombia también apoya esta causa como política de Estado, independientemente de los gobiernos de turno en ambos países.</div>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 13 ============================== -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <span class="section-number">§ 13</span>
+    <h2 class="section-title">Aliados y Opositores Potenciales en AG4</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Bloque / País</th><th>Posición Probable</th><th>Argumentos Típicos</th><th>Estrategia de Colombia</th></tr>
+      </thead>
+      <tbody class="ally">
+        <tr>
+          <td><strong>Argentina</strong></td>
+          <td>Pro-solución negociada (título argentino)</td>
+          <td>Uti possidetis, ocupación ilegal 1833, Res. 2065</td>
+          <td>Coordinación estrecha; Colombia amplifica el mensaje argentino</td>
+        </tr>
+        <tr>
+          <td><strong>Brasil, México, Chile, Ecuador, Bolivia, Venezuela, Cuba</strong></td>
+          <td>Apoyo a negociación; varios co-patrocinan resoluciones</td>
+          <td>Solidaridad latinoamericana; descolonización</td>
+          <td>Bloque natural; construir resolución conjunta</td>
+        </tr>
+        <tr>
+          <td><strong>CARICOM (países caribeños)</strong></td>
+          <td>Generalmente favorable a Argentina; anti-colonialismo</td>
+          <td>Herencia anticolonial; proximidad geográfica relativa</td>
+          <td>Aliados naturales; invocar CELAC</td>
+        </tr>
+        <tr>
+          <td><strong>Grupo Africano (mayoría)</strong></td>
+          <td>Apoyo a descolonización; respaldo a Argentina</td>
+          <td>Experiencia colonial propia; principios ONU</td>
+          <td>Enfatizar argumento descolonizador; herencia Res. 1514</td>
+        </tr>
+        <tr>
+          <td><strong>India, Sudáfrica, Indonesia</strong></td>
+          <td>Pro-negociación bilateral; tradición NOAL</td>
+          <td>No alineamiento; soberanía de Estados del Sur</td>
+          <td>Invocar principios NOAL; soberanía vs. colonialismo</td>
+        </tr>
+      </tbody>
+      <tbody class="neutral">
+        <tr>
+          <td><strong>Estados Unidos</strong></td>
+          <td>Históricamente abstencionista; posible giro 2026</td>
+          <td>Relación especial con RU; interés en estabilidad regional</td>
+          <td>Monitorear posición; no confrontar; ofrecer texto equilibrado</td>
+        </tr>
+        <tr>
+          <td><strong>Francia, Alemania, Italia, España</strong></td>
+          <td>Neutrales-favorables a negociación; respeto a DI</td>
+          <td>Preferencia por diálogo; relaciones con ambas partes</td>
+          <td>Argumentar respeto a resoluciones ONU; no anti-europeos</td>
+        </tr>
+        <tr>
+          <td><strong>China, Rusia</strong></td>
+          <td>Generalmente favorables a Argentina; anti-occidentalismo</td>
+          <td>Anticolonialismo; crítica a hegemonía occidental</td>
+          <td>Aliados coyunturales; sus motivaciones difieren de las colombianas</td>
+        </tr>
+      </tbody>
+      <tbody class="opponent">
+        <tr>
+          <td><strong>Reino Unido</strong></td>
+          <td>Defensa del statu quo; autodeterminación isleña</td>
+          <td>Referéndum 2013; administración efectiva; RU nunca cedió soberanía</td>
+          <td>Lenguaje respetuoso; no atacar; invocar obligación de negociar bajo DI</td>
+        </tr>
+        <tr>
+          <td><strong>Australia, Nueva Zelanda, Canadá</strong></td>
+          <td>Pro-RU por lazos Commonwealth</td>
+          <td>Autodeterminación; estabilidad; statu quo</td>
+          <td>Señalar que autodeterminación no aplica a poblaciones implantadas colonialmente</td>
+        </tr>
+        <tr>
+          <td><strong>Países pequeños pro-occidentales</strong></td>
+          <td>Posiblemente abstencionistas o pro-RU</td>
+          <td>Relaciones con RU; intereses económicos</td>
+          <td>Enfatizar beneficios del multilateralismo y la estabilidad jurídica</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.8rem;color:#666;margin-top:0.5rem;">🟢 Verde = Aliados | 🟡 Amarillo = Neutrales | 🔴 Rojo = Opositores</p>
+</div>
+
+<!-- ============================== SECCIÓN 14 ============================== -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <span class="section-number">§ 14</span>
+    <h2 class="section-title">Cómo Redactar una Resolución Exitosa en AG4</h2>
+  </div>
+
+  <h3>14.1 Estructura y Lenguaje Diplomático</h3>
+  <h4>Cláusulas Preambulatorias (participios presentes)</h4>
+  <ul class="styled">
+    <li><em>Recordando</em> (Recalling) — Para resoluciones o normas anteriores ya aprobadas</li>
+    <li><em>Reafirmando</em> (Reaffirming) — Para principios ya aceptados</li>
+    <li><em>Tomando nota de</em> (Taking note of) — Para informes, documentos o posiciones</li>
+    <li><em>Reconociendo</em> (Recognizing) — Para hechos o situaciones admitidas</li>
+    <li><em>Preocupado/a por</em> (Concerned about) — Para situaciones negativas que se quieren subrayar</li>
+    <li><em>Teniendo en cuenta</em> (Bearing in mind) — Para consideraciones de contexto</li>
+  </ul>
+
+  <h4>Cláusulas Operativas (verbos en presente)</h4>
+  <ul class="styled">
+    <li><em>Insta</em> (Urges) — Fuerte; para acciones que se esperan urgentemente</li>
+    <li><em>Llama a</em> (Calls upon) — Para solicitar acción a partes específicas</li>
+    <li><em>Reafirma</em> (Reaffirms) — Para reiterar posiciones previas</li>
+    <li><em>Solicita</em> (Requests) — Para pedir información o acciones concretas</li>
+    <li><em>Alienta</em> (Encourages) — Lenguaje más suave; para promover acciones sin imponer</li>
+    <li><em>Decide</em> (Decides) — Para resoluciones vinculantes o definitivas del órgano</li>
+  </ul>
+
+  <h4>Errores comunes a evitar</h4>
+  <ul class="styled">
+    <li>Mezclar cláusulas preambulatorias y operativas</li>
+    <li>Usar lenguaje normativo en el preámbulo</li>
+    <li>Redactar cláusulas operativas muy vagas (inviables de implementar)</li>
+    <li>Olvidar citar las resoluciones previas relevantes en el preámbulo</li>
+    <li>No incluir mecanismo de seguimiento o reporte</li>
+  </ul>
+
+  <h3>14.2 Modelo de Resolución — Perspectiva Colombiana</h3>
+
+  <div class="doc-resolution">
+    <h5>NACIONES UNIDAS — ASAMBLEA GENERAL</h5>
+    <p class="doc-sub">Cuarta Comisión — Política Especial y Descolonización<br>Período de sesiones [XXXX] | Tema del programa: Cuestión de las Islas Malvinas (Falkland Islands)</p>
+
+    <p><strong>La Cuarta Comisión de la Asamblea General,</strong></p>
+
+    <p class="preambular"><em>Recordando</em> las resoluciones de la Asamblea General 2065 (XX), 3160 (XXVIII), 31/49, 37/9 y demás resoluciones pertinentes relativas a la cuestión de las Islas Malvinas (Falkland Islands),</p>
+    <p class="preambular"><em>Reafirmando</em> el propósito y los principios de la Carta de las Naciones Unidas, incluyendo el principio consagrado en su Artículo 2, párrafo 4, que prohíbe la amenaza o el uso de la fuerza contra la integridad territorial de cualquier Estado,</p>
+    <p class="preambular"><em>Recordando</em> la Resolución 1514 (XV) de la Asamblea General, que proclamó la necesidad de poner fin al colonialismo en todas sus formas y manifestaciones, y que estableció que todo intento de quebrantar la integridad territorial de un Estado es incompatible con los propósitos de la Carta,</p>
+    <p class="preambular"><em>Tomando nota</em> de que las Islas Malvinas (Falkland Islands) figuran en la lista de territorios no autónomos examinados por el Comité Especial de Descolonización desde 1964,</p>
+    <p class="preambular"><em>Reconociendo</em> que la resolución 2065 (XX) invitó a los Gobiernos de la Argentina y del Reino Unido a proseguir negociaciones para encontrar una solución pacífica al problema, teniendo en cuenta los <strong>intereses</strong> de la población de las islas,</p>
+    <p class="preambular"><em>Preocupada por</em> la falta de avance en el proceso de negociación bilateral desde la suspensión de las conversaciones en 1982, pese al reiterado llamado de esta Asamblea General y del Comité Especial de Descolonización,</p>
+    <p class="preambular"><em>Tomando nota con satisfacción</em> de las declaraciones de apoyo a la reanudación de negociaciones expresadas en los marcos del G-77+China, el CELAC, la XXIX Cumbre Iberoamericana y la OEA,</p>
+
+    <p style="margin:1.2rem 0 0.6rem;font-weight:600;">1.</p>
+    <p class="operative"><strong>Reafirma</strong> la existencia de una disputa de soberanía entre los Gobiernos de la Argentina y del Reino Unido de Gran Bretaña e Irlanda del Norte sobre las Islas Malvinas (Falkland Islands), Georgias del Sur y Sándwich del Sur;</p>
+    <p class="operative"><strong>Insta</strong> a los Gobiernos de la Argentina y del Reino Unido a reanudar sin demora las negociaciones bilaterales sobre la cuestión de la soberanía de las Islas Malvinas (Falkland Islands) a fin de encontrar una solución pacífica, justa y duradera a la controversia;</p>
+    <p class="operative"><strong>Llama a</strong> ambas partes a abstenerse de introducir modificaciones unilaterales en la situación de las islas mientras se desarrolla el proceso negociador recomendado por las resoluciones pertinentes de la Asamblea General;</p>
+    <p class="operative"><strong>Alienta</strong> a ambas partes a establecer, como medida de confianza mutua, mecanismos de cooperación en materia de gestión sostenible de los recursos naturales de los espacios marítimos circundantes;</p>
+    <p class="operative"><strong>Solicita</strong> al Secretario General que incluya la presente cuestión en el programa del siguiente período de sesiones de la Asamblea General y que dé a conocer toda información pertinente al respecto;</p>
+    <p class="operative"><strong>Decide</strong> seguir examinando la cuestión de las Islas Malvinas (Falkland Islands) como un punto prioritario de la agenda de la Cuarta Comisión.</p>
+  </div>
+</div>
+
+<!-- ============================== SECCIÓN 15 ============================== -->
+<div class="section" id="s15">
+  <div class="section-header">
+    <span class="section-number">§ 15</span>
+    <h2 class="section-title">Conclusión Estratégica Final</h2>
+  </div>
+
+  <h3>Resumen de Puntos Jurídicos Clave</h3>
+  <ul class="styled">
+    <li>El uti possidetis juris confiere a Argentina el título soberano heredado de España sobre las Malvinas; su aplicación es la regla en el derecho territorial latinoamericano</li>
+    <li>La ocupación de 1833 fue un acto de fuerza contrario a los principios del derecho internacional (aunque el Art. 2.4 de la Carta aún no existía, sí existían normas de DI general)</li>
+    <li>La protesta argentina ininterrumpida desde 1833 impide la consolidación del título británico por prescripción adquisitiva</li>
+    <li>La Res. 2065 (XX) reconoció la existencia de la disputa y mandató negociar; la distinción "intereses" vs. "deseos" es jurídicamente determinante</li>
+    <li>Los isleños actuales no han sido reconocidos como "pueblo" por la ONU; la autodeterminación no aplica a poblaciones implantadas por la potencia colonial</li>
+    <li>El Art. 2.4 de la Carta prohíbe la adquisición de territorios por la fuerza; este principio tiene carácter de <em>jus cogens</em></li>
+  </ul>
+
+  <h3>Estrategia Ideal para Colombia en AG4</h3>
+  <div class="callout callout-important">
+    <div class="callout-title">★ Las 5 Reglas de Oro para la Delegación Colombiana</div>
+    <p><strong>1. Siempre hablar desde el derecho, nunca desde la emoción.</strong> Colombia no tiene interés emocional en Malvinas; tiene interés jurídico en que el DI sea respetado. Esa distinción es poderosa.</p>
+    <p><strong>2. La distinción "intereses vs. deseos" es el argumento más técnico y ganador.</strong> Usarla en todo discurso formal y en caucus.</p>
+    <p><strong>3. El caso Nicaragua-Colombia es el arma más sofisticada.</strong> Colombia no puede defender un principio en San Andrés y negarlo en Malvinas. Esta coherencia jurídica impresiona a delegates y comité.</p>
+    <p><strong>4. Nunca atacar frontalmente al Reino Unido.</strong> Invitarlo a cumplir sus obligaciones internacionales es más efectivo y no perjudica las relaciones bilaterales colombianas.</p>
+    <p><strong>5. Construir coaliciones amplias.</strong> El G-77, el Grupo Africano y los países latinoamericanos son más de 100 votos. Con esa base, cualquier resolución pasa. Colombia debe ser el arquitecto del consenso, no solo un signatario.</p>
+  </div>
+
+  <h3>Errores a Evitar</h3>
+  <ul class="styled">
+    <li>Comprometer la posición colombiana más allá de lo que la política exterior oficial sustenta</li>
+    <li>Citar el caso Nicaragua-Colombia de manera que abra debates sobre las propias disputas colombianas sin estar preparado/a para responder</li>
+    <li>Presentarse como simple portavoz de Argentina en vez de como actor con posición propia y fundada</li>
+    <li>Confundir autodeterminación (como principio general) con el caso específico de las Malvinas donde no aplica</li>
+    <li>Olvidar mencionar los "intereses" de la población isleña; ignorarlos por completo debilita la credibilidad colombiana</li>
+    <li>Excederse en el tiempo de discurso con detalles históricos cuando se necesitan argumentos jurídicos concisos</li>
+  </ul>
+
+  <h3>Recomendaciones Finales para Destacarse en el MUN</h3>
+  <ul class="styled">
+    <li><strong>Dominar las fechas clave:</strong> 1833 (ocupación), 1965 (Res. 2065), 1976 (Res. 31/49), 1982 (guerra y Res. 502/37/9), 2012 (fallo CIJ Nicaragua-Colombia), 2013 (referéndum), 2025 (C-24), 2026 (giro EE.UU.)</li>
+    <li><strong>Citar resoluciones con número exacto:</strong> 2065 (XX), 3160 (XXVIII), 31/49, 37/9. Los delegates que citan resoluciones específicas proyectan autoridad académica</li>
+    <li><strong>Preparar notas de posición (position paper) sólidas</strong> que anticipen los argumentos de todos los bloques</li>
+    <li><strong>En caucus no moderados:</strong> Proponer el texto específico de las cláusulas críticas desde el inicio. Quien propone el borrador, lidera el debate</li>
+    <li><strong>Construir puentes con delegaciones moderadas:</strong> En un MUN de alto nivel, la diplomacia de pasillo y la negociación de lenguaje son tan importantes como los discursos formales</li>
+    <li><strong>Tener argumentos de réplica rápida:</strong> Para el referéndum de 2013 (ver sección 12), para la prescripción adquisitiva y para el argumento de eficiencia administrativa británica</li>
+  </ul>
+
+  <div class="callout callout-colombia">
+    <div class="callout-title">🇨🇴 Mensaje Final a la Delegación Colombiana</div>
+    <p>Colombia entra a este debate con una posición jurídica coherente, una tradición diplomática respetada, experiencia directa en disputas de soberanía insular y la legitimidad de ser una voz latinoamericana no radical. Esto es una ventaja competitiva enorme. Úsela con confianza, precisión y elegancia diplomática. La cuestión Malvinas es una disputa sobre el pasado que tiene consecuencias sobre el futuro del derecho internacional. Al defenderla bien, Colombia no solo representa a Argentina; representa a un sistema jurídico internacional que protege a todos los Estados, incluyendo a la propia Colombia.</p>
+  </div>
+</div>
+
+<!-- BIBLIOGRAFÍA -->
+<div class="section" id="biblio">
+  <div class="section-header">
+    <span class="section-number">§ BIB</span>
+    <h2 class="section-title">Bibliografía y Fuentes</h2>
+  </div>
+
+  <h3>Documentos Oficiales de Naciones Unidas</h3>
+  <div class="bib-item"><strong>Resolución 1514 (XV)</strong>, Asamblea General de la ONU, 14 de diciembre de 1960. "Declaración sobre la concesión de la independencia a los países y pueblos coloniales."</div>
+  <div class="bib-item"><strong>Resolución 2065 (XX)</strong>, Asamblea General de la ONU, 16 de diciembre de 1965. "Cuestión de las Islas Malvinas (Falkland Islands)."</div>
+  <div class="bib-item"><strong>Resolución 2625 (XXV)</strong>, Asamblea General de la ONU, 24 de octubre de 1970. "Declaración sobre los principios de derecho internacional referentes a las relaciones de amistad."</div>
+  <div class="bib-item"><strong>Resolución 3160 (XXVIII)</strong>, Asamblea General de la ONU, 14 de diciembre de 1973. "Cuestión de las Islas Malvinas."</div>
+  <div class="bib-item"><strong>Resolución 31/49</strong>, Asamblea General de la ONU, 1 de diciembre de 1976. "Cuestión de las Islas Malvinas (Falkland Islands)."</div>
+  <div class="bib-item"><strong>Resolución 502</strong>, Consejo de Seguridad de la ONU, 3 de abril de 1982. Exige cese de hostilidades en las Malvinas.</div>
+  <div class="bib-item"><strong>Resolución 37/9</strong>, Asamblea General de la ONU, 4 de noviembre de 1982. "Cuestión de las Islas Malvinas (Falkland Islands)."</div>
+  <div class="bib-item"><strong>Resolución 41/11</strong>, Asamblea General de la ONU, 27 de octubre de 1986. "Zona de Paz y Cooperación del Atlántico Sur (ZOPACAS)."</div>
+  <div class="bib-item"><strong>A/AC.109/2025/L.8</strong>, C-24/ONU, junio 2025. "Cuestión de las Islas Falkland (Malvinas)." Co-patrocinada por Bolivia, Chile, Cuba, Ecuador, Nicaragua y Venezuela.</div>
+
+  <h3>Jurisprudencia Internacional</h3>
+  <div class="bib-item"><strong>CIJ, Caso del Templo de Preah Vihear</strong> (Cambodia c. Tailandia), Fondo, 15 de junio de 1962.</div>
+  <div class="bib-item"><strong>CIJ, Caso relativo a la Diferencia Fronteriza</strong> (Burkina Faso/República de Mali), 22 de diciembre de 1986.</div>
+  <div class="bib-item"><strong>CIJ, Controversia territorial y marítima</strong> (Nicaragua c. Colombia), Fondo, 19 de noviembre de 2012.</div>
+  <div class="bib-item"><strong>CIJ, Demanda de Nicaragua contra Colombia</strong>, Plataforma continental, fallo 17 de marzo de 2016.</div>
+  <div class="bib-item"><strong>CIJ, Nicaragua c. Colombia</strong>, Plataforma continental extendida, fallo 21 de abril de 2022.</div>
+
+  <h3>Fuentes Gubernamentales y Diplomáticas</h3>
+  <div class="bib-item"><strong>Cancillería Argentina</strong>. "Cuestión Islas Malvinas." cancilleria.gob.ar. Consultado 2025-2026.</div>
+  <div class="bib-item"><strong>Cancillería Argentina</strong>. "Comunicado del 3 de enero de 2024 y 2025." 181° y 192° aniversario de la ocupación ilegal.</div>
+  <div class="bib-item"><strong>Cancillería Argentina</strong>. "Secretaría de Malvinas, Antártida y Atlántico Sur: Misión en Colombia." Octubre 2022. argentina.gob.ar.</div>
+  <div class="bib-item"><strong>Cancillería de Colombia</strong>. "Logros Viceministerio de Relaciones Exteriores 2024." cancilleria.gov.co.</div>
+  <div class="bib-item"><strong>Cancillería de Colombia</strong>. "Informe de Gestión 2025." Ministerio de Relaciones Exteriores.</div>
+  <div class="bib-item"><strong>Ministerio de Relaciones Exteriores, Comercio Internacional y Culto de Argentina</strong>. "OEA adopta Declaración sobre Malvinas." cancilleria.gob.ar.</div>
+  <div class="bib-item"><strong>Discurso del Presidente Milei ante la 79ª AG-ONU</strong>, 24 de septiembre de 2024.</div>
+
+  <h3>Doctrina y Literatura Académica</h3>
+  <div class="bib-item">SHAW, Malcolm N. <em>International Law</em>. 8ª ed. Cambridge University Press, 2017. Caps. 9-11 (Soberanía territorial).</div>
+  <div class="bib-item">CASSESE, Antonio. <em>Self-Determination of Peoples: A Legal Reappraisal</em>. Cambridge University Press, 1995.</div>
+  <div class="bib-item">CRAWFORD, James. <em>The Creation of States in International Law</em>. 2ª ed. Oxford: Clarendon Press, 2006.</div>
+  <div class="bib-item">BROWNLIE, Ian. <em>Principles of Public International Law</em>. 7ª ed. Oxford University Press, 2008.</div>
+  <div class="bib-item">KOHEN, Marcelo (ed.). <em>Secession: International Law Perspectives</em>. Cambridge University Press, 2006.</div>
+  <div class="bib-item">ESCUDÉ, Carlos y CISNEROS, Andrés (dirs.). <em>Historia General de las Relaciones Exteriores de la República Argentina</em>. GEL/CARI, 1998-2003.</div>
+  <div class="bib-item">LORENZ, Federico. <em>Las Guerras por Malvinas, 1982-2012</em>. Buenos Aires: Edhasa, 2012.</div>
+  <div class="bib-item">FERRER VIEYRA, Enrique. <em>An Annotated Legal Chronology of the Malvinas/Falkland Islands Controversy</em>. Córdoba: Lerner, 1985.</div>
+
+  <h3>Medios y Fuentes de Noticias (2024-2026)</h3>
+  <div class="bib-item"><strong>MercoPress</strong>. "La disputa por las Falklands/Malvinas debe resolverse por medios pacíficos, reitera el C24 de la ONU." 19 de junio de 2025.</div>
+  <div class="bib-item"><strong>Chequeado</strong>. "Malvinas: qué pasa con el reclamo diplomático en el gobierno de Javier Milei." Abril 2026.</div>
+  <div class="bib-item"><strong>Infobae</strong>. "El Gobierno ratificó que la resolución de la cuestión Malvinas se dará siempre por vías diplomáticas." 5 de mayo de 2026.</div>
+  <div class="bib-item"><strong>Observatorio Malvinas (Legislatura Río Negro)</strong>. "Las Malvinas/Falklands 'pertenecen a Reino Unido', dice el gobierno británico." 24 de abril de 2026.</div>
+  <div class="bib-item"><strong>Escenario Mundial</strong>. "El mapa de apoyos a la causa Malvinas." Mayo 2026.</div>
+  <div class="bib-item"><strong>UN Press</strong>. "Special Committee on Decolonization to Discuss Question of Falkland Islands (Malvinas)." GA/COL/3394. 2025.</div>
+  <div class="bib-item"><strong>Noticias ONU</strong>. "Malvinas/Falkland: La ONU reitera su llamado a Argentina y el Reino Unido a reanudar las negociaciones." 1 de julio de 2021.</div>
+</div>
+
+</div><!-- end container -->
+
+<footer>
+  <p>DOCUMENTO DE DELEGACIÓN — COLOMBIA — AG4 — MUN UNIVERSIDAD DE SAN ANDRÉS, BUENOS AIRES</p>
+  <p style="margin-top:0.4rem;opacity:0.6;">Preparado para debate académico universitario. Las posiciones reflejan la política exterior colombiana oficial y la doctrina del derecho internacional público. Elaborado con información actualizada al 28 de mayo de 2026.</p>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
